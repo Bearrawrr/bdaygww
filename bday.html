@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday Wei Wei</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: "Quicksand", sans-serif;
+  background: #fff3f6; /* clean pastel */
+}
+
+/* CENTER */
+.center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+/* TITLE */
+h1 {
+  font-family: "Pacifico", cursive;
+  font-size: 44px;
+  color: #ff4f9a;
+  margin-bottom: 20px;
+}
+
+/* CAKE */
+#cake {
+  font-size: 260px;
+  line-height: 1;
+  filter: drop-shadow(0 15px 15px rgba(0,0,0,0.12));
+}
+
+/* CANDLE */
+#candle {
+  font-size: 65px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s;
+  margin-top: 10px;
+}
+
+#candle:active {
+  transform: scale(0.9);
+}
+
+/* HINT TEXT */
+#hint {
+  margin-top: 10px;
+  color: #7a5a68;
+  font-size: 16px;
+}
+
+/* LETTER PAGE */
+#letterPage {
+  display: none;
+  height: 100vh;
+  overflow-y: auto;
+  background: #fff7fb;
+  padding: 50px 20px;
+}
+
+.card {
+  max-width: 700px;
+  margin: auto;
+  background: white;
+  border-radius: 30px;
+  padding: 45px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.12);
+  border: 2px solid #ffe0ea;
+  animation: fadeIn 1s ease;
+}
+
+.card h2 {
+  font-family: "Pacifico", cursive;
+  color: #ff4f9a;
+  font-size: 36px;
+}
+
+.card p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #5c3b4f;
+  white-space: pre-wrap;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(20px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+/* CONFETTI */
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  top: 0;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh) rotate(720deg); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MAIN -->
+<div class="center" id="mainPage">
+
+  <h1>🦆 HAPPY BIRTHDAY! 🦆</h1>
+
+  <div id="cake">🎂</div>
+
+  <div id="candle">🕯️</div>
+
+  <div id="hint">Tap the candle to make a wish</div>
+
+</div>
+
+<!-- LETTER -->
+<div id="letterPage">
+  <div class="card">
+    <h2>Dear Weiwei</h2>
+
+    <p>
+HAPPY BIRTHDAY !!! 🎂🎉🥳🎁🐣
+
+Selamat Ulang Tahun 🥳🎉 to Wei Wei! YIPPEEE! Officially Twenty-Six 26! Yay! Udah jadi big girl bukan little girl already wkwk 😁 Jadi ga bisa simply ngambek maa wkwk 😝 CANDAAAAA 🤪🥴🗣️
+Today is your special day, and I hope it feels warm and full of happiness! You deserve a peace in your mind, joy in your heart, people who stay kind to you and dreams that would eventually come true! So NEVER Give up! KEEP FIGHTING! HWAITING! 
+
+HEHEHEHEHEhehehehehe….. Anyways 👀
+
+Safe flight to Malaysia, and safe travels throughout the tour! Let’s meet and I’ll bring you presents 🎁! Stay healthy, active, hydrated, well nourished & happy! And don’t forget to smile! You don’t know how charming and infectious your smile is! 
+祝你生日快乐！26岁寿星小鸭🐣 
+祝你前程似锦，万事如意，步步高升！
+Happy Birthday to this 26 years old birthday girl, uhm duckling 🐥!
+Wishing you all the best and greatest luck for your future endeavours! 
+
+Sincerely,
+Bear 🐻
+
+    </p>
+  </div>
+</div>
+
+<script>
+let taps = 0;
+const candle = document.getElementById("candle");
+const music = document.getElementById("music");
+
+let started = false;
+
+document.body.addEventListener("click", () => {
+  if(!started){
+    music.play().catch(()=>{});
+    started = true;
+  }
+});
+
+candle.addEventListener("click", () => {
+  taps++;
+
+  // subtle feedback only (no numbers shown)
+  if(taps < 10){
+    candle.style.transform = "scale(1.05)";
+    setTimeout(()=> candle.style.transform = "scale(1)", 100);
+  }
+
+  // unlock after 10 taps
+  if(taps >= 10){
+    candle.innerText = "✉️";
+    launchConfetti();
+
+    setTimeout(() => {
+      document.getElementById("mainPage").style.opacity = "0";
+      setTimeout(() => {
+        document.getElementById("mainPage").style.display = "none";
+        document.getElementById("letterPage").style.display = "block";
+      }, 600);
+    }, 1000);
+  }
+});
+
+function launchConfetti(){
+  for(let i=0;i<120;i++){
+    let c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.background = ["#ff4f9a","#ffd166","#4dabf7","#ff8fab","#a0e7e5"][Math.floor(Math.random()*5)];
+    c.style.animationDuration = (2 + Math.random()*2) + "s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 4000);
+  }
+}
+</script>
+
+</body>
+</html>
